@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrimonio P &amp; V - 31 Maggio 2027</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --ivory: #f8f4ec; --gold: #c5a059; --gold-dark: #8f6b29; --gold-shine: #ebd398; --text: #3b332b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #191612; font-family: 'Montserrat', sans-serif; color: var(--text); display: flex; justify-content: center; overflow-x: hidden; }
+
+    /* BUSTA CINEMATOGRAFICA */
+    #overlay { position: fixed; inset: 0; background: radial-gradient(circle at center, #2d2720 0%, #110e0b 100%); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 1.4s ease, visibility 1.4s ease; cursor: pointer; }
+    #overlay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .env { position: relative; width: 315px; height: 210px; perspective: 1200px; box-shadow: 0 28px 65px rgba(0,0,0,0.75); background: #ece3d2; border: 1px solid var(--gold); animation: floatEnv 4s ease-in-out infinite; }
+    @keyframes floatEnv { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .letter { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 185px; background: #fffdf9; border: 1px solid var(--gold); padding: 14px; text-align: center; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+    .env.open .letter { transform: translateY(-130px) scale(1.03); }
+    .pocket { position: absolute; inset: 0; z-index: 3; background: linear-gradient(135deg, #f7f1e5 50%, transparent 50%), linear-gradient(225deg, #f1e9d8 50%, transparent 50%); }
+    .pocket::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 114px; background: #f8f2e6; clip-path: polygon(0 100%, 50% 15%, 100% 100%); }
+    .flap { position: absolute; top: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, #f5efe2, #e5dac4); clip-path: polygon(0 0, 50% 95%, 100% 0); transform-origin: top; transition: transform 1s ease; z-index: 4; }
+    .env.open .flap { transform: rotateX(180deg); z-index: 1; }
+    .seal { position: absolute; top: 85px; left: 50%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #f6e2b3, #9e762f); border: 1.5px solid #fff8e6; box-shadow: 0 0 24px rgba(235, 211, 152, 0.65); z-index: 5; display: flex; align-items: center; justify-content: center; transition: opacity 0.4s, transform 0.4s; }
+    .env.open .seal { opacity: 0; transform: translateX(-50%) scale(1.3); }
+    .hint { margin-top: 34px; font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold-shine); animation: pulse 2.2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+    /* PARTICELLE DORATE */
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+    .gold-dust { position: absolute; background: radial-gradient(circle, #ebd398 0%, transparent 70%); border-radius: 50%; animation: fall linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-10vh); opacity: 0; } 20% { opacity: 0.85; } 80% { opacity: 0.75; } 100% { transform: translateY(110vh); opacity: 0; } }
+
+    /* GRAFICA CARTA PREGIATA E CORNICI */
+    .page { width: 100%; max-width: 460px; background-color: var(--ivory); background-image: radial-gradient(#dfd5c3 0.7px, transparent 0.7px), radial-gradient(#e5dccb 0.5px, var(--ivory) 0.5px); background-size: 22px 22px; background-position: 0 0, 11px 11px; padding: 22px 16px 60px; min-height: 100vh; position: relative; box-shadow: 0 0 60px rgba(0,0,0,0.65); }
+    
+    .card { border: 1.2px solid var(--gold); background: linear-gradient(180deg, rgba(255,254,250,0.96) 0%, rgba(251,247,239,0.92) 100%); padding: 40px 22px; margin-bottom: 24px; text-align: center; position: relative; opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; box-shadow: 0 10px 30px rgba(60, 50, 35, 0.07); }
+    .card.show { opacity: 1; transform: translateY(0); }
+    .card::before { content: ""; position: absolute; inset: 6px; border: 0.6px solid rgba(197, 160, 89, 0.6); pointer-events: none; }
+    
+    /* Angoli decorati oro */
+    .corner { position: absolute; width: 26px; height: 26px; border-color: var(--gold-dark); border-style: solid; pointer-events: none; }
+    .tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+    .tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+    .bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+    .br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+    .script { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--gold-dark); font-weight: 400; line-height: 1.1; margin-bottom: 8px; }
+    .serif { font-family: 'Cormorant Garamond', serif; }
+    .initials { font-size: 62px; font-style: italic; margin: 4px 0; letter-spacing: 6px; background: linear-gradient(135deg, #7d5b1e, #c5a059, #8f6b29); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dark); line-height: 1.6; }
+    .date { font-size: 24px; letter-spacing: 2px; color: var(--text); margin: 8px 0 24px; }
+
+    /* Divisore floreale */
+    .divider { display: flex; align-items: center; justify-content: center; margin: 14px auto 18px; gap: 10px; }
+    .divider span { height: 0.8px; width: 45px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+    /* Countdown elegante */
+    .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 315px; margin: 0 auto; }
+    .cd div { border: 1px solid rgba(197,160,89,0.7); background: #fffdf9; padding: 10px 4px; box-shadow: inset 0 0 8px rgba(197,160,89,0.12); }
+    .cd span { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--gold-dark); }
+    .cd small { font-size: 8.5px; text-transform: uppercase; letter-spacing: 1.2px; color: #786d60; }
+
+    p { font-size: 13.5px; line-height: 1.7; color: #5e5449; margin-bottom: 18px; }
+
+    /* Cornici foto stile Polaroid Oro */
+    .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .photo-box { background: #fff; padding: 6px 6px 16px; border: 1px solid var(--gold); box-shadow: 0 8px 20px rgba(0,0,0,0.09); }
+    .photo-box img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; border: 0.5px solid rgba(197,160,89,0.4); }
+
+    /* Pulsante lamina d'oro */
+    .btn { display: inline-block; background: linear-gradient(135deg, #ebd398 0%, #c5a059 50%, #9c7630 100%); color: #fff; text-decoration: none; font-size: 10.5px; font-weight: 500; letter-spacing: 2.4px; text-transform: uppercase; padding: 15px 28px; border: 1px solid #8f6b29; box-shadow: 0 6px 18px rgba(156, 118, 48, 0.35); text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+
+  <div id="particles"></div>
+
+  <div id="overlay">
+    <div class="env" id="env">
+      <div class="letter">
+        <span class="sub">Annunciamo con gioia</span>
+        <strong class="serif" style="font-size:38px;font-style:italic;font-weight:400;color:#8f6b29;">P &amp; V</strong>
+        <span class="serif" style="color:#3b332b;font-size:16px;">31 Maggio 2027</span>
+      </div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+      <div class="seal">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M50 16C50 16 37 35 37 52C37 63 43 70 50 74C57 70 63 63 63 52C63 35 50 16 50 16Z" stroke="#fff" stroke-width="3"/>
+          <path d="M36 48C26 40 18 32 18 32C18 32 16 52 28 64C35 71 44 74 50 74" stroke="#fff" stroke-width="3"/>
+          <path d="M64 48C74 40 82 32 82 32C82 32 84 52 72 64C65 71 56 74 50 74" stroke="#fff" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hint">Tocca il sigillo per aprire</div>
+  </div>
+
+  <div class="page">
+    <div class="card">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <svg width="72" height="72" viewBox="0 0 100 100" fill="none" style="margin-bottom:8px;">
+        <path d="M50 14C50 14 36 34 36 52C36 64 43 72 50 76C57 72 64 64 64 52C64 34 50 14 50 14Z" stroke="#B8924A" stroke-width="1.6" fill="#FDF9F0"/>
+        <path d="M36 50C26 42 18 32 18 32C18 32 16 52 28 64C35 71 44 74 50 76" stroke="#B8924A" stroke-width="1.5" fill="#FAF2E1"/>
+        <path d="M64 50C74 42 82 32 82 32C82 32 84 52 72 64C65 71 56 74 50 76" stroke="#B8924A" stroke-width="1.5" fill="#FAF2E1"/>
+        <path d="M22 55C12 53 6 49 6 49C6 49 10 64 24 71C33 75 43 76 50 76" stroke="#B8924A" stroke-width="1.3"/>
+        <path d="M78 55C88 53 94 49 94 49C94 49 90 64 76 71C67 75 57 76 50 76" stroke="#B8924A" stroke-width="1.3"/>
+        <path d="M32 82H68" stroke="#B8924A" stroke-width="1.3"/>
+      </svg>
+      <div class="sub">Annunciamo con gioia<br>il nostro matrimonio</div>
+      <div class="serif initials">P &amp; V</div>
+      <div class="divider"><span></span><small style="color:#c5a059;">✦</small><span></span></div>
+      <div class="serif date">31 Maggio 2027</div>
+      <div class="cd">
+        <div><span id="d">00</span><small>Giorni</small></div>
+        <div><span id="h">00</span><small>Ore</small></div>
+        <div><span id="m">00</span><small>Minuti</small></div>
+        <div><span id="s">00</span><small>Secondi</small></div>
+      </div>
+    </div>
+
+    <div class="card">
